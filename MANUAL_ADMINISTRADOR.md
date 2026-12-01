@@ -115,33 +115,28 @@ gladston-freire/
 | Item | Informação |
 |---|---|
 | **URL** | `https://dieguin77.github.io/gladston-freire/admin.html` |
-| **Autenticação** | Senha definida no arquivo `js/config.js` |
-| **Senha padrão** | `Gladston@2024!` *(DEVE SER TROCADA antes de publicar)* |
-| **Sessão** | Armazenada no navegador (sessionStorage) — expira ao fechar o navegador |
+| **Autenticação** | E-mail e senha do administrador, validados pelo Supabase Auth (a senha não fica no código) |
+| **Sessão** | Token temporário no navegador (sessionStorage), que expira ao fechar o navegador |
 | **Indexação** | Protegida com `noindex, nofollow` — não aparece no Google |
 
 ### Como fazer login
 
 1. Acesse `https://dieguin77.github.io/gladston-freire/admin.html`
-2. Digite a senha no campo "Senha de Acesso"
+2. Digite o e-mail e a senha do administrador
 3. Clique em "Entrar"
 4. O painel será exibido automaticamente
 
-### Como redefinir a senha
+### Como criar ou trocar a senha do administrador
 
-A senha está armazenada no arquivo `js/config.js`, na linha:
+A senha NÃO fica no código do site. Ela é gerenciada no Supabase:
 
-```javascript
-adminSenha: 'Gladston@2024!'
-```
+1. Acesse o painel do Supabase do projeto
+2. Vá em **Authentication → Users**
+3. Para criar o administrador, clique em **Add user** e informe o e-mail e uma senha forte
+4. Para trocar a senha, abra o usuário e use a opção de redefinir a senha
+5. Em Authentication, mantenha **desligado** o cadastro de novos usuários ("Allow new users to sign up")
 
-Para trocar:
-1. Abra o arquivo `js/config.js` no seu editor de texto
-2. Localize a linha `adminSenha:`
-3. Substitua pelo valor desejado entre aspas simples
-4. Salve e faça o push para o GitHub
-
-> ⚠️ **Aviso de Segurança:** A senha atual é visível em qualquer pessoa que acesse `js/config.js` diretamente no navegador. Para máxima segurança, considere migrar para autenticação via Supabase Auth em uma futura versão.
+> 🔒 **Segurança:** quem pode ler e alterar os convites é definido pelas regras de acesso do banco (RLS), que só aceitam o e-mail do administrador. O SQL está nos comentários de `js/config.js`. Enquanto o Supabase não estiver configurado, o painel mostra um aviso e não carrega dados.
 
 ### Recursos disponíveis no painel
 
@@ -325,7 +320,7 @@ O artigo aparecerá automaticamente na seção "Artigos e Estudos" do site em po
 ### Como visualizar as solicitações
 
 1. Acesse `https://dieguin77.github.io/gladston-freire/admin.html`
-2. Faça login com a senha
+2. Faça login com o e-mail e a senha do administrador
 3. A tabela completa é exibida automaticamente, ordenada da mais recente para a mais antiga
 
 ### Como alterar o status de uma agenda

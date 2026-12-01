@@ -206,7 +206,7 @@ Every push to `main` reflects in production automatically.
 - [ ] Build dedicated book sales page
 - [ ] Add PWA support (service worker + manifest)
 - [ ] Implement article search
-- [ ] Move admin password to environment variable
+- [x] Admin login through Supabase Auth, no password in the code
 
 ---
 
