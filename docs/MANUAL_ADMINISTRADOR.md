@@ -1,6 +1,6 @@
 # MANUAL DO ADMINISTRADOR
 ## Site Oficial — Gladston Freire
-### gladstonfreire.com.br
+### dieguin77.github.io/gladston-freire
 
 > Documento gerado após auditoria técnica completa do projeto.
 > Data da auditoria: Junho de 2026.
@@ -46,9 +46,9 @@
 
 | Item | Valor |
 |---|---|
-| Domínio | `gladstonfreire.com.br` |
+| Endereço | `https://dieguin77.github.io/gladston-freire/` |
 | Hospedagem | **GitHub Pages** (gratuito) |
-| Arquivo de configuração | `CNAME` — aponta o domínio para o GitHub |
+| Domínio próprio | Nenhum no momento (pode ser cadastrado em Settings → Pages) |
 | Deploy | Automático — basta fazer push para o repositório GitHub |
 
 ### Integrações Existentes
@@ -67,7 +67,7 @@
 ### Arquivos do Projeto
 
 ```
-gladstonfreire.com.br/
+gladston-freire/
 ├── index.html            ← Página inicial
 ├── sobre.html            ← Sobre o Ministério
 ├── contato.html          ← Formulário de contato
@@ -77,7 +77,6 @@ gladstonfreire.com.br/
 ├── style.css             ← Todos os estilos do site
 ├── sitemap.xml           ← Mapa do site para Google
 ├── robots.txt            ← Instruções para robôs de busca
-├── CNAME                 ← Configuração do domínio
 ├── package.json          ← Dependências
 ├── js/
 │   ├── sanityClient.js   ← Conexão com Sanity CMS (blog)
@@ -115,7 +114,7 @@ gladstonfreire.com.br/
 
 | Item | Informação |
 |---|---|
-| **URL** | `https://gladstonfreire.com.br/admin.html` |
+| **URL** | `https://dieguin77.github.io/gladston-freire/admin.html` |
 | **Autenticação** | Senha definida no arquivo `js/config.js` |
 | **Senha padrão** | `Gladston@2024!` *(DEVE SER TROCADA antes de publicar)* |
 | **Sessão** | Armazenada no navegador (sessionStorage) — expira ao fechar o navegador |
@@ -123,7 +122,7 @@ gladstonfreire.com.br/
 
 ### Como fazer login
 
-1. Acesse `https://gladstonfreire.com.br/admin.html`
+1. Acesse `https://dieguin77.github.io/gladston-freire/admin.html`
 2. Digite a senha no campo "Senha de Acesso"
 3. Clique em "Entrar"
 4. O painel será exibido automaticamente
@@ -325,7 +324,7 @@ O artigo aparecerá automaticamente na seção "Artigos e Estudos" do site em po
 
 ### Como visualizar as solicitações
 
-1. Acesse `https://gladstonfreire.com.br/admin.html`
+1. Acesse `https://dieguin77.github.io/gladston-freire/admin.html`
 2. Faça login com a senha
 3. A tabela completa é exibida automaticamente, ordenada da mais recente para a mais antiga
 
@@ -399,7 +398,7 @@ O painel exibe, em tempo real:
 **Sim.** A página foi criada e está disponível em:
 
 ```
-https://gladstonfreire.com.br/media-kit.html
+https://dieguin77.github.io/gladston-freire/media-kit.html
 ```
 
 ### Conteúdo da página
@@ -448,10 +447,10 @@ https://gladstonfreire.com.br/media-kit.html
 
 ### URL de acesso aos artigos
 
-- **Listagem:** `https://gladstonfreire.com.br/#blog-section` (seção na página inicial)
-- **Artigo individual:** `https://gladstonfreire.com.br/post.html?slug={slug-do-artigo}`
+- **Listagem:** `https://dieguin77.github.io/gladston-freire/#blog-section` (seção na página inicial)
+- **Artigo individual:** `https://dieguin77.github.io/gladston-freire/post.html?slug={slug-do-artigo}`
 
-> Exemplo: `https://gladstonfreire.com.br/post.html?slug=a-fe-de-abraao`
+> Exemplo: `https://dieguin77.github.io/gladston-freire/post.html?slug=a-fe-de-abraao`
 
 ### Sistema de categorias
 
@@ -490,14 +489,14 @@ Cada artigo na lista exibe:
 | `description` | Texto descritivo do ministério |
 | `keywords` | Pastor Gladston Freire, pregador Assembleia de Deus, conferencista cristão, expositor bíblico, autor livro Não Desça Mais Nenhum Degrau, pregações sobre Sansão, congresso de jovens, congresso missionário, e mais |
 | `author` | Gladston Freire |
-| `canonical` | `https://gladstonfreire.com.br/` |
+| `canonical` | `https://dieguin77.github.io/gladston-freire/` |
 
 #### Open Graph (compartilhamento em redes sociais)
 
 | Propriedade | Valor |
 |---|---|
 | `og:type` | website |
-| `og:url` | https://gladstonfreire.com.br |
+| `og:url` | https://dieguin77.github.io/gladston-freire |
 | `og:title` | Gladston Freire — Ministro, Escritor e Advogado |
 | `og:description` | Restaurando vidas através da verdade das Escrituras... |
 | `og:image` | /img/autor.jpg |
@@ -543,10 +542,10 @@ Cada artigo na lista exibe:
 
 | URL | Prioridade | Frequência |
 |---|---|---|
-| `https://gladstonfreire.com.br/` | 1.0 | Semanal |
-| `https://gladstonfreire.com.br/sobre.html` | 0.8 | Mensal |
-| `https://gladstonfreire.com.br/contato.html` | 0.8 | Mensal |
-| `https://gladstonfreire.com.br/post.html` | 0.6 | Semanal |
+| `https://dieguin77.github.io/gladston-freire/` | 1.0 | Semanal |
+| `https://dieguin77.github.io/gladston-freire/sobre.html` | 0.8 | Mensal |
+| `https://dieguin77.github.io/gladston-freire/contato.html` | 0.8 | Mensal |
+| `https://dieguin77.github.io/gladston-freire/post.html` | 0.6 | Semanal |
 
 > ⚠️ As páginas `media-kit.html` e `admin.html` ainda não foram adicionadas ao sitemap. Recomenda-se adicionar `media-kit.html` (não adicionar `admin.html` por ser restrita).
 
@@ -558,7 +557,7 @@ Cada artigo na lista exibe:
 User-agent: *
 Allow: /
 Disallow: /js/
-Sitemap: https://gladstonfreire.com.br/sitemap.xml
+Sitemap: https://dieguin77.github.io/gladston-freire/sitemap.xml
 ```
 
 > O arquivo proíbe corretamente que robôs indexem a pasta `/js/` (onde ficam as configurações). A página `/admin.html` já contém `noindex, nofollow` no `<head>`.
@@ -742,17 +741,17 @@ O site possui **dois sistemas** de e-mail:
 
 | URL | Arquivo | Descrição |
 |---|---|---|
-| `https://gladstonfreire.com.br/` | `index.html` | Página inicial com todas as seções |
-| `https://gladstonfreire.com.br/sobre.html` | `sobre.html` | Sobre o ministério |
-| `https://gladstonfreire.com.br/contato.html` | `contato.html` | Formulário de contato |
-| `https://gladstonfreire.com.br/post.html?slug=X` | `post.html` | Leitura de artigo individual |
-| `https://gladstonfreire.com.br/media-kit.html` | `media-kit.html` | Media Kit oficial *(novo)* |
+| `https://dieguin77.github.io/gladston-freire/` | `index.html` | Página inicial com todas as seções |
+| `https://dieguin77.github.io/gladston-freire/sobre.html` | `sobre.html` | Sobre o ministério |
+| `https://dieguin77.github.io/gladston-freire/contato.html` | `contato.html` | Formulário de contato |
+| `https://dieguin77.github.io/gladston-freire/post.html?slug=X` | `post.html` | Leitura de artigo individual |
+| `https://dieguin77.github.io/gladston-freire/media-kit.html` | `media-kit.html` | Media Kit oficial *(novo)* |
 
 ### Páginas restritas
 
 | URL | Arquivo | Descrição |
 |---|---|---|
-| `https://gladstonfreire.com.br/admin.html` | `admin.html` | Painel administrativo *(protegido por senha)* |
+| `https://dieguin77.github.io/gladston-freire/admin.html` | `admin.html` | Painel administrativo *(protegido por senha)* |
 
 ### Serviços externos
 
@@ -988,6 +987,6 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 ---
 
 > **Documento gerado por:** Diego Batista (Desenvolvedor Responsável)
-> **Site:** [gladstonfreire.com.br](https://gladstonfreire.com.br)
+> **Site:** [dieguin77.github.io/gladston-freire](https://dieguin77.github.io/gladston-freire)
 > **Data da auditoria:** Junho de 2026
 > **Versão:** 1.0

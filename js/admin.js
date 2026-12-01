@@ -1,6 +1,6 @@
 // ══════════════════════════════════════════════════════════════
 //  SISTEMA DE AGENDA MINISTERIAL — PAINEL ADMINISTRATIVO
-//  gladstonfreire.com.br
+//  Gladston Freire
 // ══════════════════════════════════════════════════════════════
 
 const loginScreen    = document.getElementById('adminLogin');

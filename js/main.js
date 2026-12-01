@@ -1,6 +1,6 @@
 /**
  * main.js — Comportamentos de UI comuns a todas as páginas
- * gladstonfreire.com.br
+ * Gladston Freire
  */
 (function () {
 
