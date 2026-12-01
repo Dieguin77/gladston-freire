@@ -1,40 +1,94 @@
 // ══════════════════════════════════════════════════════════════
 //  SISTEMA DE AGENDA MINISTERIAL — PAINEL ADMINISTRATIVO
-//  gladstonfreire.com.br
+//  Gladston Freire
 // ══════════════════════════════════════════════════════════════
 
-const loginScreen    = document.getElementById('adminLogin');
+const loginScreen     = document.getElementById('adminLogin');
 const dashboardScreen = document.getElementById('adminDashboard');
-const loginForm      = document.getElementById('loginForm');
-const btnLogout      = document.getElementById('btnLogout');
-const btnRefresh     = document.getElementById('btnRefresh');
+const loginForm       = document.getElementById('loginForm');
+const btnLogout       = document.getElementById('btnLogout');
+const btnRefresh      = document.getElementById('btnRefresh');
+
+// ── Sessão (login pelo Supabase Auth) ───────────────────────
+// O painel NÃO tem senha no código. O e-mail e a senha do administrador ficam só no
+// Supabase; aqui guardamos apenas o token temporário que ele devolve ao entrar.
+const TOKEN_KEY = 'admin_token';
+
+function supabaseConfigurado() {
+    const { url, anonKey } = MINISTERIO_CONFIG.supabase;
+    return Boolean(url && anonKey && !url.includes('XXXXX') && !anonKey.includes('XXXXX'));
+}
+
+function lerSessao() {
+    try {
+        const s = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+        return s && s.token && s.expiraEm > Date.now() ? s : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function guardarSessao(accessToken, expiresIn) {
+    sessionStorage.setItem(TOKEN_KEY, JSON.stringify({
+        token:    accessToken,
+        expiraEm: Date.now() + (Number(expiresIn) || 3600) * 1000
+    }));
+}
+
+function mostrarLogin(mensagem) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    dashboardScreen.style.display = 'none';
+    loginScreen.style.display     = 'flex';
+    const errMsg = document.getElementById('loginErro');
+    errMsg.style.display = mensagem ? 'block' : 'none';
+    errMsg.textContent   = mensagem || '';
+}
 
 // Verificar sessão ativa
-if (sessionStorage.getItem('admin_auth') === 'ok') {
+if (lerSessao()) {
     mostrarDashboard();
 }
 
-loginForm.addEventListener('submit', e => {
+loginForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const senha  = document.getElementById('adminSenha').value;
-    const errMsg = document.getElementById('loginErro');
+    const email      = document.getElementById('adminEmail').value.trim();
+    const campoSenha = document.getElementById('adminSenha');
+    const senha      = campoSenha.value;
+    const botao      = loginForm.querySelector('button[type="submit"]');
 
-    if (senha === MINISTERIO_CONFIG.adminSenha) {
-        sessionStorage.setItem('admin_auth', 'ok');
-        errMsg.style.display = 'none';
-        mostrarDashboard();
-    } else {
-        errMsg.style.display  = 'block';
-        errMsg.textContent = 'Senha incorreta. Tente novamente.';
-        document.getElementById('adminSenha').value = '';
+    if (!supabaseConfigurado()) {
+        mostrarLogin('O painel ainda não foi configurado. Preencha a URL e a chave do Supabase em js/config.js.');
+        return;
+    }
+
+    botao.disabled = true;
+    try {
+        const { url, anonKey } = MINISTERIO_CONFIG.supabase;
+        const res = await fetch(`${url}/auth/v1/token?grant_type=password`, {
+            method: 'POST',
+            headers: { 'apikey': anonKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password: senha })
+        });
+        const dados = await res.json().catch(() => ({}));
+
+        if (res.ok && dados.access_token) {
+            guardarSessao(dados.access_token, dados.expires_in);
+            document.getElementById('loginErro').style.display = 'none';
+            mostrarDashboard();
+        } else if (res.status === 400 || res.status === 401 || res.status === 422) {
+            mostrarLogin('E-mail ou senha incorretos. Tente novamente.');
+        } else {
+            mostrarLogin('Não foi possível entrar agora. Tente de novo em instantes.');
+        }
+    } catch (err) {
+        mostrarLogin('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+    } finally {
+        campoSenha.value = '';
+        botao.disabled   = false;
     }
 });
 
-btnLogout.addEventListener('click', () => {
-    sessionStorage.removeItem('admin_auth');
-    dashboardScreen.style.display = 'none';
-    loginScreen.style.display     = 'flex';
-});
+btnLogout.addEventListener('click', () => mostrarLogin());
 
 if (btnRefresh) {
     btnRefresh.addEventListener('click', carregarSolicitacoes);
@@ -49,12 +103,21 @@ function mostrarDashboard() {
 // ── Supabase REST ────────────────────────────────────────────
 
 function headers() {
-    const key = MINISTERIO_CONFIG.supabase.anonKey;
+    const sessao = lerSessao();
     return {
-        'apikey':         key,
-        'Authorization': `Bearer ${key}`,
+        'apikey':         MINISTERIO_CONFIG.supabase.anonKey,
+        'Authorization': `Bearer ${sessao ? sessao.token : ''}`,
         'Content-Type':  'application/json'
     };
+}
+
+// Token vencido ou recusado pelo banco: volta para a tela de entrada.
+function sessaoExpirou(res) {
+    if (res.status === 401 || res.status === 403) {
+        mostrarLogin('Sua sessão terminou. Entre de novo.');
+        return true;
+    }
+    return false;
 }
 
 async function carregarSolicitacoes() {
@@ -83,6 +146,10 @@ async function carregarSolicitacoes() {
             `${url}/rest/v1/convites_ministeriais?order=data_solicitacao.desc`,
             { headers: headers() }
         );
+
+        if (sessaoExpirou(res)) return;
+
+        
 
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -201,6 +268,10 @@ async function atualizarStatus(select) {
             }
         );
 
+        if (sessaoExpirou(res)) return;
+
+        
+
         if (res.ok) {
             await carregarSolicitacoes();
         } else {
@@ -223,14 +294,15 @@ async function salvarObservacao(textarea) {
     if (!url || url.includes('XXXXX')) return;
 
     try {
-        await fetch(
+        const res = await fetch(
             `${url}/rest/v1/convites_ministeriais?id_solicitacao=eq.${encodeURIComponent(id)}`,
             {
                 method: 'PATCH',
                 headers: headers(),
                 body: JSON.stringify({ observacoes })
             }
-        );
+        )
+        sessaoExpirou(res);
     } catch (e) {
         console.error('Erro ao salvar observação:', e);
     }

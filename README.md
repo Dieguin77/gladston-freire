@@ -251,7 +251,7 @@ Qualquer push na branch `main` reflete em produção automaticamente.
 
 ## Aviso de Segurança
 
-> `js/config.js` contém chaves de serviços (Supabase, EmailJS) e senha do painel admin.
+> `js/config.js` contém só chaves públicas de serviços (Supabase anon key, EmailJS). A senha do painel admin não fica no código: o login é feito pelo Supabase Auth.
 > **Nunca commite credenciais reais** — adicione o arquivo ao `.gitignore` ou use variáveis de ambiente via build tool antes de publicar em repositório público.
 
 ---
@@ -265,7 +265,7 @@ Qualquer push na branch `main` reflete em produção automaticamente.
 - [ ] Criar página de vendas dedicada para o livro
 - [ ] Adicionar PWA (service worker + manifest)
 - [ ] Implementar busca de artigos
-- [ ] Mover senha do admin para variável de ambiente
+- [x] Login do admin pelo Supabase Auth, sem senha no código
 
 ---
 

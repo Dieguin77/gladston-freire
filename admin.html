@@ -29,8 +29,13 @@
 
         <form id="loginForm">
             <div class="form-group">
-                <label for="adminSenha" style="text-align:left;color:#555;font-size:.88rem;">Senha de Acesso</label>
-                <input type="password" id="adminSenha" placeholder="Digite a senha" required
+                <label for="adminEmail" style="text-align:left;color:#555;font-size:.88rem;">E-mail do administrador</label>
+                <input type="email" id="adminEmail" placeholder="Digite o e-mail" required autocomplete="username"
+                    style="background:#fafafa; color:#333; border-color:#e0d0d0;">
+            </div>
+            <div class="form-group">
+                <label for="adminSenha" style="text-align:left;color:#555;font-size:.88rem;">Senha</label>
+                <input type="password" id="adminSenha" placeholder="Digite a senha" required autocomplete="current-password"
                     style="background:#fafafa; color:#333; border-color:#e0d0d0;">
             </div>
             <button type="submit" class="btn" style="width:100%;justify-content:center;margin-top:4px;">
