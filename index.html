@@ -512,12 +512,14 @@
 
         <!-- Tela de Sucesso -->
         <div class="agenda-success" id="agendaFormSucesso">
-            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
-            <h3>Solicitação Enviada!</h3>
-            <p>Sua solicitação foi registrada com sucesso. Nossa equipe analisará a disponibilidade e entrará em contato em breve.</p>
+            <div class="success-icon"><i id="agendaSucessoIcone" class="fa-brands fa-whatsapp"></i></div>
+            <!-- Texto padrão: o convite ainda precisa ser enviado pelo WhatsApp. O js/agenda.js troca
+                 para "Solicitação Enviada!" só quando o convite foi gravado ou enviado por e-mail. -->
+            <h3 id="agendaSucessoTitulo">Falta enviar pelo WhatsApp</h3>
+            <p id="agendaSucessoTexto">Abrimos o WhatsApp com o seu convite já preenchido. Para que ele chegue à nossa equipe, envie a mensagem na conversa. Se o WhatsApp não abriu, toque no botão abaixo.</p>
             <div class="agenda-success-actions">
                 <a id="linkWhatsAppAgenda" href="#" target="_blank" rel="noopener" class="btn">
-                    <i class="fa-brands fa-whatsapp"></i> Confirmar pelo WhatsApp
+                    <i class="fa-brands fa-whatsapp"></i> <span id="linkWhatsAppAgendaTexto">Enviar convite pelo WhatsApp</span>
                 </a>
                 <button class="btn btn-outline" onclick="document.getElementById('modalAgenda').classList.remove('active'); document.body.style.overflow=''">
                     <i class="fas fa-times"></i> Fechar

@@ -11,11 +11,24 @@ function gerarUUID() {
     );
 }
 
+// ── Serviços configurados? ───────────────────────────────────
+// Enquanto as chaves em js/config.js forem XXXXX, o convite não é
+// gravado nem enviado por e-mail: só chega pelo WhatsApp.
+
+function supabaseConfigurado() {
+    const { url } = MINISTERIO_CONFIG.supabase;
+    return Boolean(url) && !url.includes('XXXXX');
+}
+
+function emailjsConfigurado() {
+    return Boolean(window.emailjs) && !MINISTERIO_CONFIG.emailjs.serviceId.includes('XXXXX');
+}
+
 // ── Supabase via REST ────────────────────────────────────────
 
 async function salvarSupabase(payload) {
     const { url, anonKey } = MINISTERIO_CONFIG.supabase;
-    if (!url || url.includes('XXXXX')) {
+    if (!supabaseConfigurado()) {
         console.info('Supabase não configurado — salvar em js/config.js.');
         return false;
     }
@@ -40,7 +53,7 @@ async function salvarSupabase(payload) {
 // ── EmailJS ──────────────────────────────────────────────────
 
 async function enviarEmailJS(dados) {
-    if (!window.emailjs || MINISTERIO_CONFIG.emailjs.serviceId.includes('XXXXX')) {
+    if (!emailjsConfigurado()) {
         console.info('EmailJS não configurado — configurar em js/config.js.');
         return false;
     }
@@ -150,8 +163,13 @@ function inicializarModal() {
         form.addEventListener('submit', async e => {
             e.preventDefault();
 
+            // O form tem novalidate: sem esta conferência, um convite vazio passava.
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
             const btn = form.querySelector('.btn-submit-agenda');
-            const textoOriginal = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
             btn.disabled  = true;
 
@@ -174,19 +192,39 @@ function inicializarModal() {
                 status:            'Novo'
             };
 
-            await Promise.allSettled([
+            const urlWhatsApp = `https://wa.me/${MINISTERIO_CONFIG.whatsapp}?text=${montarMsgWhatsApp(dados)}`;
+
+            // Sem Supabase e sem EmailJS, o WhatsApp é o único caminho do convite.
+            // Abre agora, ainda dentro do clique, para o navegador não bloquear a janela.
+            if (!supabaseConfigurado() && !emailjsConfigurado()) {
+                window.open(urlWhatsApp, '_blank', 'noopener');
+            }
+
+            const resultados = await Promise.allSettled([
                 salvarSupabase(dados),
                 enviarEmailJS(dados)
             ]);
+            const registrado = resultados.some(r => r.status === 'fulfilled' && r.value === true);
 
-            // Tela de sucesso
+            // Tela final: só diz "registrada" se o convite foi gravado ou enviado por e-mail
             const conteudo = document.getElementById('agendaFormContent');
             const sucesso  = document.getElementById('agendaFormSucesso');
             const linkWpp  = document.getElementById('linkWhatsAppAgenda');
+            const titulo   = document.getElementById('agendaSucessoTitulo');
+            const texto    = document.getElementById('agendaSucessoTexto');
+            const rotulo   = document.getElementById('linkWhatsAppAgendaTexto');
+            const icone    = document.getElementById('agendaSucessoIcone');
+
+            if (registrado) {
+                if (icone)  icone.className    = 'fas fa-check-circle';
+                if (titulo) titulo.textContent = 'Solicitação Enviada!';
+                if (texto)  texto.textContent  = 'Sua solicitação foi registrada com sucesso. Nossa equipe analisará a disponibilidade e entrará em contato em breve.';
+                if (rotulo) rotulo.textContent = 'Confirmar pelo WhatsApp';
+            }
 
             if (conteudo) conteudo.style.display = 'none';
             if (sucesso)  sucesso.style.display  = 'block';
-            if (linkWpp)  linkWpp.href = `https://wa.me/${MINISTERIO_CONFIG.whatsapp}?text=${montarMsgWhatsApp(dados)}`;
+            if (linkWpp)  linkWpp.href = urlWhatsApp;
 
             // Analytics
             if (window.gtag) gtag('event', 'agenda_form_submit', { event_category: 'agenda' });
