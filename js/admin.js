@@ -219,8 +219,8 @@ function renderizarTabela(dados) {
             <td style="font-size:.85rem">${esc(d.pastor_responsavel)}</td>
             <td>
                 <div style="font-size:.85rem;font-weight:600">${esc(d.nome_evento)}</div>
-                <div style="font-size:.78rem;color:#888">${d.data_evento || '—'} ${d.quantidade_dias ? `· ${d.quantidade_dias} dia(s)` : ''}</div>
-                <div style="font-size:.78rem;color:#888">Público: ${d.publico_estimado || '—'}</div>
+                <div style="font-size:.78rem;color:#888">${esc(d.data_evento) || '—'} ${d.quantidade_dias ? `· ${esc(d.quantidade_dias)} dia(s)` : ''}</div>
+                <div style="font-size:.78rem;color:#888">Público: ${esc(d.publico_estimado) || '—'}</div>
             </td>
             <td style="font-size:.82rem">
                 ${d.telefone ? `<div><a href="tel:${esc(d.telefone)}">${esc(d.telefone)}</a></div>` : ''}
