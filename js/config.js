@@ -1,6 +1,6 @@
 // ════════════════════════════════════════════════════════════════
 //  SISTEMA DE AGENDA MINISTERIAL — CONFIGURAÇÕES
-//  Site: gladstonfreire.com.br
+//  Site: Gladston Freire
 // ════════════════════════════════════════════════════════════════
 //
 //  PASSO 1 — SUPABASE (banco de dados gratuito):

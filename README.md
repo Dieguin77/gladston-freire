@@ -19,8 +19,8 @@
   </p>
 
   <p>
-    <a href="https://gladstonfreire.com.br">
-      <img src="https://img.shields.io/badge/🌐_Site_em_Produção-gladstonfreire.com.br-gold?style=for-the-badge" alt="Site em produção">
+    <a href="https://dieguin77.github.io/gladston-freire">
+      <img src="https://img.shields.io/badge/🌐_Site_em_Produção-GitHub_Pages-gold?style=for-the-badge" alt="Site em produção">
     </a>
     <img src="https://img.shields.io/badge/Versão-1.0.0-blue?style=for-the-badge" alt="v1.0.0">
     <img src="https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge" alt="MIT">
@@ -40,7 +40,7 @@
 |:---:|:---:|
 | ![Desktop](docs/screenshots/desktop-home.png) | ![Mobile](docs/screenshots/mobile-home.png) |
 
-> **Acesse ao vivo:** [gladstonfreire.com.br](https://gladstonfreire.com.br)
+> **Acesse ao vivo:** [dieguin77.github.io/gladston-freire](https://dieguin77.github.io/gladston-freire)
 
 ---
 
@@ -151,7 +151,6 @@ Este projeto centraliza sua presença digital em um único ponto de autoridade: 
  ┣ 📄 style.css                   # Folha de estilos global (2 600+ linhas)
  ┣ 📄 sitemap.xml                 # Mapa do site para indexação
  ┣ 📄 robots.txt                  # Diretivas para crawlers
- ┣ 📄 CNAME                       # Domínio customizado — gladstonfreire.com.br
  ┣ 📄 .gitignore
  ┣ 📄 package.json
  ┣ 📄 LICENSE
@@ -239,11 +238,7 @@ Acesse em `http://localhost:8080`
 
 ## Deploy
 
-Hospedado via **GitHub Pages** com domínio customizado configurado no arquivo `CNAME`:
-
-```
-gladstonfreire.com.br
-```
+Hospedado via **GitHub Pages** em `https://dieguin77.github.io/gladston-freire/`. Quando houver um domínio próprio, basta cadastrá-lo em *Settings → Pages*.
 
 Qualquer push na branch `main` reflete em produção automaticamente.
 
