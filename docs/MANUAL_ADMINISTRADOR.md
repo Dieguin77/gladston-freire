@@ -4,6 +4,7 @@
 
 > Documento gerado após auditoria técnica completa do projeto.
 > Data da auditoria: Junho de 2026.
+> Atualizado em dezembro de 2026: fluxo do convite de agenda pelo WhatsApp, sessão e segurança do painel, regras do banco e arquivos do projeto.
 
 ---
 
@@ -37,7 +38,7 @@
 | Tecnologia | Versão / Detalhes | Função |
 |---|---|---|
 | HTML5 | Puro (sem framework) | Estrutura de todas as páginas |
-| CSS3 | Arquivo único `style.css` (~2.300 linhas) | Estilos, animações, responsividade |
+| CSS3 | Arquivo único `style.css` (~2.700 linhas) | Estilos, animações, responsividade |
 | JavaScript | Vanilla JS (sem framework) | Interatividade, formulários, lógica |
 | Google Fonts | Inter + Playfair Display | Tipografia |
 | Font Awesome | 6.4.0 via CDN | Ícones |
@@ -49,18 +50,18 @@
 | Endereço | `https://dieguin77.github.io/gladston-freire/` |
 | Hospedagem | **GitHub Pages** (gratuito) |
 | Domínio próprio | Nenhum no momento (pode ser cadastrado em Settings → Pages) |
-| Deploy | Automático — basta fazer push para o repositório GitHub |
+| Deploy | Automático: tudo o que entra na branch `main` do repositório GitHub é publicado pelo GitHub Pages. O site leva alguns minutos para atualizar, e o navegador pode guardar a versão antiga por até 10 minutos |
 
 ### Integrações Existentes
 
 | Serviço | Status | Para que serve |
 |---|---|---|
 | **Sanity CMS** | ✅ Ativo e configurado | Blog / Artigos |
-| **Supabase** | ⚠️ Configurado, aguarda credenciais | Banco de dados da Agenda |
-| **EmailJS** | ⚠️ Configurado, aguarda credenciais | Envio de e-mails automáticos |
+| **Supabase** | ⚠️ Pronto no código, desligado (sem credenciais em `js/config.js`) | Banco de dados da Agenda e login do painel |
+| **EmailJS** | ⚠️ Pronto no código, desligado (sem credenciais em `js/config.js`) | Envio de e-mails automáticos |
 | **YouTube** | ✅ Ativo | Vídeos de pregações incorporados |
 | **Hotmart** | ✅ Ativo | Venda do livro |
-| **WhatsApp** | ✅ Ativo | Contato direto |
+| **WhatsApp** | ✅ Ativo | Contato direto e, hoje, o caminho do convite de agenda |
 | **Google Analytics 4** | ⚠️ Preparado, aguarda ativação | Monitoramento de acessos |
 | **Meta Pixel** | ⚠️ Preparado, aguarda ativação | Rastreamento para anúncios |
 
@@ -78,12 +79,17 @@ gladston-freire/
 ├── sitemap.xml           ← Mapa do site para Google
 ├── robots.txt            ← Instruções para robôs de busca
 ├── package.json          ← Dependências
+├── README.md             ← Apresentação do projeto (README_EN.md, em inglês)
+├── CLAUDE.md             ← Guia técnico para quem programa o site
+├── MANUAL_ADMINISTRADOR.md ← Este manual (cópia em docs/)
+├── docs/                 ← Cópia deste manual e capturas de tela
 ├── js/
 │   ├── sanityClient.js   ← Conexão com Sanity CMS (blog)
 │   ├── config.js         ← Configurações do sistema de agenda
 │   ├── agenda.js         ← Lógica do formulário de agenda
-│   └── admin.js          ← Lógica do painel administrativo
-├── img/                  ← 11 imagens oficiais
+│   ├── admin.js          ← Lógica do painel administrativo
+│   └── main.js           ← Menu, botão voltar ao topo, animações e carregamento das imagens
+├── img/                  ← 12 imagens oficiais
 │   ├── logo gladston2.png
 │   ├── autor.jpg
 │   ├── formal-terno-livro.jpg
@@ -116,7 +122,7 @@ gladston-freire/
 |---|---|
 | **URL** | `https://dieguin77.github.io/gladston-freire/admin.html` |
 | **Autenticação** | E-mail e senha do administrador, validados pelo Supabase Auth (a senha não fica no código) |
-| **Sessão** | Token temporário no navegador (sessionStorage), que expira ao fechar o navegador |
+| **Sessão** | Token temporário no navegador (sessionStorage). Vale por cerca de 1 hora (o prazo que o Supabase informa ao entrar) ou até fechar a aba, o que acontecer primeiro. Depois disso, o painel volta para a tela de entrada |
 | **Indexação** | Protegida com `noindex, nofollow` — não aparece no Google |
 
 ### Como fazer login
@@ -136,18 +142,18 @@ A senha NÃO fica no código do site. Ela é gerenciada no Supabase:
 4. Para trocar a senha, abra o usuário e use a opção de redefinir a senha
 5. Em Authentication, mantenha **desligado** o cadastro de novos usuários ("Allow new users to sign up")
 
-> 🔒 **Segurança:** quem pode ler e alterar os convites é definido pelas regras de acesso do banco (RLS), que só aceitam o e-mail do administrador. O SQL está nos comentários de `js/config.js`. Enquanto o Supabase não estiver configurado, o painel mostra um aviso e não carrega dados.
+> 🔒 **Segurança:** quem pode ler e alterar os convites é definido pelas regras de acesso do banco (RLS), que só aceitam o e-mail do administrador. O SQL está nos comentários de `js/config.js`. Enquanto o Supabase não estiver configurado, não é possível entrar: o painel mostra o aviso "O painel ainda não foi configurado" e não carrega dados.
 
 ### Recursos disponíveis no painel
 
 | Recurso | Descrição |
 |---|---|
-| **Estatísticas em tempo real** | Total de solicitações, confirmadas, realizadas, última recebida |
+| **Estatísticas** | Total de solicitações, confirmadas, realizadas e última recebida. Atualizam ao abrir o painel, ao clicar em "Atualizar" e depois de cada mudança de status |
 | **Tabela de solicitações** | Lista completa com todos os dados de cada convite |
 | **Atualizar status** | Dropdown para marcar cada solicitação como Novo / Em contato / Confirmado / Realizado / Cancelado |
 | **Campo de observações** | Anotações livres por solicitação (salvas automaticamente ao sair do campo) |
-| **Relatório de origem** | Mostra que 100% das solicitações vieram do Site Oficial |
-| **Identificação de origem** | Badge verde "Via Site Oficial" em cada registro |
+| **Relatório de origem** | Bloco "Agendas Obtidas pelo Site", no fim da página, com total, confirmadas, realizadas e o cartão fixo "Origem: SITE OFICIAL, 100% das solicitações" (texto fixo: todo convite nasce no formulário do site) |
+| **Identificação de origem** | Selo verde "Site Oficial" (com ícone de globo) em cada registro, mais o aviso "Rastreamento de Origem Ativo" acima da tabela |
 | **Mensagem de confirmação** | Para agendas Confirmadas ou Realizadas: *"Esta oportunidade foi gerada através do site oficial de Gladston Freire"* |
 | **Contato direto** | Links clicáveis para ligar, WhatsApp e e-mail de cada solicitante |
 | **Atualização manual** | Botão "Atualizar" para recarregar os dados do banco |
@@ -268,12 +274,28 @@ O artigo aparecerá automaticamente na seção "Artigos e Estudos" do site em po
 
 ### Existe um sistema de solicitação de agenda?
 
-**Sim.** Foi implementado um sistema completo com:
-- Formulário de convite (modal na página inicial)
-- Banco de dados de registro (Supabase)
-- Notificações por e-mail (EmailJS)
-- Notificação por WhatsApp (link pré-preenchido)
-- Painel administrativo (`/admin.html`)
+**Sim.** O formulário de convite funciona, e hoje o convite chega a Gladston **pelo WhatsApp**. O registro no banco e o e-mail automático já estão programados, mas ficam desligados até as credenciais serem configuradas.
+
+| Parte do sistema | Situação hoje |
+|---|---|
+| Formulário de convite (modal na página inicial) | ✅ Ativo, com validação dos campos obrigatórios |
+| Envio pelo WhatsApp (mensagem pronta com todos os dados) | ✅ Ativo. É o único caminho do convite hoje |
+| Banco de dados de registro (Supabase) | ⚠️ Pronto no código, desligado |
+| Notificação por e-mail (EmailJS) | ⚠️ Pronto no código, desligado |
+| Painel administrativo (`/admin.html`) | ⚠️ Pronto, mas só funciona com o Supabase ligado |
+
+### O que acontece quando alguém envia o convite
+
+**Hoje (Supabase e EmailJS desligados):**
+1. O site confere os campos obrigatórios. Se algum estiver vazio, o navegador avisa e nada é enviado.
+2. O WhatsApp abre na hora, em uma nova aba, com a mensagem do convite pronta, no número configurado em `js/config.js`.
+3. O convite só chega a Gladston quando o visitante toca em **enviar** na conversa do WhatsApp. Nada é gravado em outro lugar: se o visitante não enviar a mensagem, o convite se perde.
+4. A tela final do formulário diz **"Falta enviar pelo WhatsApp"** e traz o botão "Enviar convite pelo WhatsApp", para quem teve a janela bloqueada pelo navegador.
+
+**Com o Supabase e/ou o EmailJS configurados:**
+1. O convite é gravado no banco e/ou enviado por e-mail, e o WhatsApp **não abre sozinho**.
+2. Se pelo menos um dos dois funcionar, a tela final diz **"Solicitação Enviada!"**, com o botão opcional "Confirmar pelo WhatsApp".
+3. Se os dois falharem, aparece a tela "Falta enviar pelo WhatsApp", com o botão para enviar o convite.
 
 ### Campos do formulário de agenda
 
@@ -311,17 +333,21 @@ O artigo aparecerá automaticamente na seção "Artigos e Estudos" do site em po
 
 ### Onde as informações são salvas
 
-**Banco de dados:** Supabase (PostgreSQL)
+**Hoje:** em lugar nenhum. O convite existe apenas na mensagem de WhatsApp que o visitante enviar, e o painel administrativo fica sem registros.
+
+**Depois de configurar o Supabase (PostgreSQL):**
 - Tabela: `convites_ministeriais`
 - As informações são salvas com data, hora e origem automaticamente
 
-> ⚠️ **Atenção:** O Supabase ainda precisa ser configurado. Veja as instruções completas em `js/config.js`.
+> ⚠️ **Atenção:** O Supabase ainda precisa ser configurado. Veja as instruções completas em `js/config.js` (passos 1 e 3) e o SQL completo, com as regras de segurança, na seção 15 deste manual.
 
 ### Como visualizar as solicitações
 
 1. Acesse `https://dieguin77.github.io/gladston-freire/admin.html`
 2. Faça login com o e-mail e a senha do administrador
 3. A tabela completa é exibida automaticamente, ordenada da mais recente para a mais antiga
+
+> Enquanto o Supabase estiver desligado, o painel não abre e os convites aparecem apenas no WhatsApp de Gladston.
 
 ### Como alterar o status de uma agenda
 
@@ -347,24 +373,25 @@ Cada linha da tabela possui um campo de texto livre "Observações". Basta clica
 
 ### Como saber que uma agenda veio pelo site?
 
-Todas as solicitações feitas pelo formulário do site recebem automaticamente:
+Todas as solicitações feitas pelo formulário do site recebem automaticamente os itens abaixo. Os itens 1 a 5 ficam no banco e no painel (depois de ligar o Supabase). O item 6 vale para o WhatsApp, que hoje é o único caminho:
 
 1. **Campo `origem`** → Valor fixo: `SITE OFICIAL`
 2. **Campo `id_solicitacao`** → UUID único (ex: `a1b2c3d4-e5f6-...`)
 3. **Campo `data_solicitacao`** → Data e hora exatas do envio
-4. **Badge visual** no painel: *"Via Site Oficial"* (verde) em cada registro
-5. **Mensagem de destaque** para agendas confirmadas: *"Esta oportunidade foi gerada através do site oficial de Gladston Freire"*
+4. **Selo visual** no painel: *"Site Oficial"* (verde, com ícone de globo) em cada registro
+5. **Mensagem de destaque** para agendas confirmadas ou realizadas: *"Esta oportunidade foi gerada através do site oficial de Gladston Freire."*
+6. **Mensagem de WhatsApp**: o convite chega começando por *"NOVA SOLICITAÇÃO DE AGENDA RECEBIDA PELO SITE OFICIAL"*, com o ID e a data do envio
 
 ### Rastreamento por data e hora
 
 Cada solicitação registra:
 - Data completa (dia, mês, ano)
 - Hora e minuto do envio
-- Fuso horário UTC (convertido para horário de Brasília no painel)
+- Horário gravado em UTC e mostrado no painel no horário do aparelho de quem o abre
 
 ### Métricas disponíveis no painel
 
-O painel exibe, em tempo real:
+O painel exibe, a cada vez que é aberto ou atualizado:
 
 | Métrica | Descrição |
 |---|---|
@@ -372,17 +399,19 @@ O painel exibe, em tempo real:
 | Agendas Confirmadas | Quantas foram aceitas e confirmadas |
 | Eventos Realizados | Quantos eventos já ocorreram |
 | Última Solicitação | Nome da igreja e data da solicitação mais recente |
-| Origem | 100% das solicitações identificadas como "SITE OFICIAL" |
+| Origem | Cartão fixo no relatório: "SITE OFICIAL, 100% das solicitações" |
 
 ### Métricas de comportamento (quando Analytics estiver ativo)
 
 | Evento | Quando é disparado |
 |---|---|
-| `agenda_click` | Usuário clica em "Consultar Disponibilidade" |
+| `agenda_click` | Usuário clica em "Consultar Disponibilidade" (página inicial) ou no botão de agenda do Media Kit |
 | `agenda_form_open` | Modal do formulário é aberto |
-| `agenda_form_submit` | Formulário é enviado com sucesso |
-| `whatsapp_click` | Usuário clica no botão de WhatsApp flutuante |
+| `agenda_form_submit` | Usuário envia o formulário com todos os campos obrigatórios preenchidos |
+| `whatsapp_click` | Usuário clica no botão de WhatsApp flutuante da página inicial ou nos botões de WhatsApp do Media Kit |
 | `media_kit_view` | Página Media Kit é acessada |
+
+> Esses eventos só são contados nas páginas em que o código do Analytics ou do Pixel estiver ativado (veja a seção 10).
 
 ---
 
@@ -555,7 +584,9 @@ Disallow: /js/
 Sitemap: https://dieguin77.github.io/gladston-freire/sitemap.xml
 ```
 
-> O arquivo proíbe corretamente que robôs indexem a pasta `/js/` (onde ficam as configurações). A página `/admin.html` já contém `noindex, nofollow` no `<head>`.
+> O arquivo proíbe que robôs acessem a pasta `/js/` (onde ficam as configurações). A página `/admin.html` já contém `noindex, nofollow` no `<head>`.
+>
+> ⚠️ **Atenção:** a lista de artigos da página inicial e a página de cada artigo são montadas por scripts dessa pasta (`js/sanityClient.js`). Como o Google respeita o `Disallow: /js/`, ele pode não conseguir montar os artigos. Se os artigos não aparecerem nas buscas, vale remover a linha `Disallow: /js/` do `robots.txt`.
 
 ### Como o SEO ajuda o site
 
@@ -586,7 +617,7 @@ O código está presente no `index.html` como comentário, aguardando apenas o M
 3. Copie o Measurement ID (formato: `G-XXXXXXXXXX`)
 4. Abra `index.html`, localize o bloco comentado e substitua `G-XXXXXXXXXX` pelo ID real
 5. Remova os comentários `<!--` e `-->`
-6. Repita nos demais arquivos HTML
+6. Os outros arquivos (`sobre.html`, `contato.html`, `post.html` e `media-kit.html`) não têm esse bloco. Para medir essas páginas, copie o bloco já ativado para dentro do `<head>` de cada uma (não use no `admin.html`)
 
 ### Meta Pixel (Facebook/Instagram)
 
@@ -605,13 +636,13 @@ O código está presente no `index.html` como comentário, aguardando apenas o M
 
 ### Eventos configurados e prontos
 
-Os eventos abaixo já estão programados no código e serão disparados automaticamente quando Analytics e Pixel forem ativados:
+Os eventos abaixo já estão programados no código e serão disparados automaticamente nas páginas em que o Analytics e o Pixel estiverem ativados:
 
 | Evento | Onde é disparado | Por que é importante |
 |---|---|---|
 | `agenda_click` | Clique em "Consultar Disponibilidade" | Mede interesse em agenda |
 | `agenda_form_open` | Abertura do modal de agenda | Mede intenção de solicitar |
-| `agenda_form_submit` | Envio do formulário | Mede conversões reais |
+| `agenda_form_submit` | Envio do formulário | Mede convites preenchidos (hoje, o convite só chega se o visitante também enviar a mensagem no WhatsApp) |
 | `whatsapp_click` | Clique no botão WhatsApp flutuante | Mede contatos via WhatsApp |
 | `media_kit_view` | Acesso à página Media Kit | Mede interesse ministerial |
 
@@ -625,21 +656,24 @@ Os eventos abaixo já estão programados no código e serão disparados automati
 +55 (27) 99500-4900
 ```
 
+Para trocar o número, altere o campo `whatsapp` em `js/config.js` (só dígitos, com 55 e o DDD) e também os links e textos que trazem o número nas páginas `index.html`, `sobre.html`, `contato.html`, `post.html` e `media-kit.html` (procure por `5527995004900` e `99500-4900`).
+
 ### Pontos de contato pelo WhatsApp no site
 
 | Local | Mensagem pré-preenchida |
 |---|---|
 | Botão flutuante (todas as páginas) | "Olá, vim pelo site e gostaria de mais informações." |
-| Botão no Hero (início) | "Olá, vim pelo site e gostaria de solicitar uma agenda." |
+| Botão "Agendar Convite" (topo do início) | Não abre o WhatsApp: leva à página de contato |
 | Botão no rodapé | Link direto para o número |
 | Página de contato | Link com mensagem de agenda |
 | Página Media Kit | "Olá, vim pelo Media Kit e gostaria de solicitar uma agenda." |
-| Após formulário de agenda | Mensagem completa com todos os dados do formulário (incluindo "NOVA SOLICITAÇÃO DE AGENDA RECEBIDA PELO SITE OFICIAL") |
+| Final de cada artigo | "Olá, li um artigo no site e gostaria de mais informações." |
+| Formulário de agenda (ao enviar) | Enquanto o banco e o e-mail estiverem desligados, o WhatsApp abre sozinho com a mensagem completa dos dados do formulário (ela começa com "NOVA SOLICITAÇÃO DE AGENDA RECEBIDA PELO SITE OFICIAL"). A tela final traz o botão "Enviar convite pelo WhatsApp" |
 | Painel Admin | Link para WhatsApp de cada solicitante |
 
 ### Eventos rastreados
 
-- `whatsapp_click` disparado no botão flutuante e no Media Kit (quando Analytics estiver ativo)
+- `whatsapp_click` disparado no botão flutuante da página inicial e nos botões de WhatsApp do Media Kit (quando Analytics estiver ativo)
 
 ---
 
@@ -658,7 +692,8 @@ O site possui **dois sistemas** de e-mail:
 #### 2. Formulário de Agenda (Modal no `index.html`)
 - **Método:** EmailJS (envio automático, sem abrir app de e-mail)
 - **Destino:** `gladston.freire@hotmail.com`
-- **Status:** ⚠️ Aguarda configuração no `js/config.js`
+- **Status:** ⚠️ Desligado: aguarda configuração no `js/config.js`
+- **Enquanto estiver desligado:** o convite não vai por e-mail. Ele segue só pelo WhatsApp (veja a seção 5)
 - **Campos enviados:** Todos os 12 campos do formulário + ID + data
 
 **Para ativar o EmailJS:**
@@ -667,11 +702,13 @@ O site possui **dois sistemas** de e-mail:
 3. Em "Email Templates", crie um template e use as variáveis:
    ```
    {{nome_igreja}}, {{pastor_responsavel}}, {{cidade}}, {{estado}},
-   {{nome_evento}}, {{data_evento}}, {{publico_estimado}}, {{email}},
-   {{telefone}}, {{mensagem}}, {{id_solicitacao}}, {{data_solicitacao}}
+   {{nome_evento}}, {{data_evento}}, {{quantidade_dias}},
+   {{publico_estimado}}, {{telefone}}, {{whatsapp_contato}},
+   {{email}}, {{mensagem}}, {{id_solicitacao}}, {{data_solicitacao}}
    ```
 4. Copie `publicKey`, `serviceId` e `templateId`
 5. Cole em `js/config.js` nos campos correspondentes
+6. O código também envia `{{to_email}}`, com o e-mail de destino definido em `emailDestino` (`js/config.js`). Use essa variável no campo "To Email" do template se quiser que o destino siga o `config.js`
 
 ### Templates existentes
 
@@ -691,7 +728,7 @@ O site possui **dois sistemas** de e-mail:
 | **Processamento** | JavaScript no próprio navegador |
 | **Destino** | `mailto:gladston.freire@hotmail.com` — abre o app de e-mail |
 | **Salva no banco?** | ❌ Não |
-| **Confirmação** | Exibe mensagem de sucesso na tela + botão WhatsApp |
+| **Confirmação** | Exibe "Mensagem Enviada!" na tela, com o botão "Falar pelo WhatsApp". A mensagem só chega a Gladston se o visitante a enviar no aplicativo de e-mail que se abriu |
 
 ### Formulário 2 — Solicitação de Agenda (Modal em `index.html`)
 
@@ -699,10 +736,10 @@ O site possui **dois sistemas** de e-mail:
 |---|---|
 | **Como abrir** | Botão "Consultar Disponibilidade" na seção Agenda Ministerial |
 | **Campos** | 12 campos + 3 automáticos (origem, ID, data) |
-| **Processamento** | JavaScript → Supabase + EmailJS (paralelo) |
-| **Salva no banco?** | ✅ Sim — Supabase (quando configurado) |
-| **Notificação** | E-mail via EmailJS + link WhatsApp pré-preenchido |
-| **Após envio** | Tela de sucesso com botão "Confirmar pelo WhatsApp" |
+| **Processamento** | JavaScript: confere os campos obrigatórios e envia ao Supabase + EmailJS (em paralelo, quando configurados) |
+| **Salva no banco?** | Só depois de configurar o Supabase. Hoje não salva |
+| **Notificação** | Hoje: WhatsApp aberto na hora com a mensagem pronta (o visitante precisa enviar). Depois de configurar: e-mail via EmailJS |
+| **Após envio** | Tela "Falta enviar pelo WhatsApp" (hoje) ou "Solicitação Enviada!" (quando o convite foi gravado ou enviado por e-mail) |
 | **Rastreamento** | `id_solicitacao` único + `data_solicitacao` + `origem = "SITE OFICIAL"` |
 
 ### Fluxo completo do formulário de agenda
@@ -714,18 +751,21 @@ O site possui **dois sistemas** de e-mail:
       ↓
 3. Usuário preenche os campos obrigatórios
       ↓
-4. Clica em "Enviar Solicitação"
+4. Clica em "Enviar Solicitação" (com campo obrigatório vazio, o navegador avisa e nada é enviado)
       ↓
 5. Sistema gera ID único + data/hora automáticos
       ↓
-6. Salva no Supabase (banco de dados) ← paralelo →  Envia e-mail via EmailJS
+6. Hoje (Supabase e EmailJS desligados): o WhatsApp abre na hora com a mensagem
+   "NOVA SOLICITAÇÃO DE AGENDA..." pronta, e o visitante precisa tocar em enviar
+   Com os serviços ligados: salva no Supabase ← paralelo → envia e-mail via EmailJS
       ↓
-7. Exibe tela de sucesso
+7. Exibe a tela final: "Falta enviar pelo WhatsApp" (hoje) ou "Solicitação Enviada!"
+   (convite gravado ou enviado por e-mail)
       ↓
-8. Usuário pode clicar "Confirmar pelo WhatsApp"
-   (abre WhatsApp com mensagem: "NOVA SOLICITAÇÃO DE AGENDA...")
+8. Se o WhatsApp não abriu, o usuário toca no botão da tela final
+   ("Enviar convite pelo WhatsApp" ou "Confirmar pelo WhatsApp")
       ↓
-9. Solicitação aparece no painel /admin.html em "Novo"
+9. Com o Supabase ligado, a solicitação aparece no painel /admin.html em "Novo"
 ```
 
 ---
@@ -778,7 +818,7 @@ O Sanity é um banco de dados de conteúdo (headless CMS). Não é um banco rela
 
 ### Banco 2 — Supabase (Agenda / Convites)
 
-**Status:** ⚠️ Estrutura pronta, aguarda configuração de credenciais
+**Status:** ⚠️ Estrutura pronta no código, desligada até as credenciais serem configuradas em `js/config.js`
 
 **Tabela:** `convites_ministeriais`
 
@@ -803,7 +843,7 @@ O Sanity é um banco de dados de conteúdo (headless CMS). Não é um banco rela
 | `status` | Text | Novo / Em contato / Confirmado / Realizado / Cancelado |
 | `observacoes` | Text | Anotações do administrador |
 
-**SQL para criar a tabela** (já documentado em `js/config.js`):
+**SQL para criar a tabela e as regras de segurança** (a mesma versão está em `js/config.js`, passo 1). Execute **tudo**, inclusive as regras de segurança (RLS): sem elas, qualquer pessoa com a chave pública do site poderia ler e alterar os convites.
 ```sql
 CREATE TABLE convites_ministeriais (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -817,6 +857,20 @@ CREATE TABLE convites_ministeriais (
   whatsapp_contato TEXT, email TEXT, mensagem TEXT,
   status TEXT DEFAULT 'Novo', observacoes TEXT
 );
+
+ALTER TABLE convites_ministeriais ENABLE ROW LEVEL SECURITY;
+
+-- Visitantes só podem ENVIAR convites (nunca ler nem alterar):
+CREATE POLICY "insert_anon" ON convites_ministeriais FOR INSERT TO anon
+  WITH CHECK (true);
+
+-- Só o administrador (login do Supabase Auth) lê e atualiza.
+-- Troque [e-mail do administrador] pelo e-mail cadastrado em Authentication → Users:
+CREATE POLICY "select_admin" ON convites_ministeriais FOR SELECT TO authenticated
+  USING ((auth.jwt() ->> 'email') = '[e-mail do administrador]');
+CREATE POLICY "update_admin" ON convites_ministeriais FOR UPDATE TO authenticated
+  USING ((auth.jwt() ->> 'email') = '[e-mail do administrador]')
+  WITH CHECK ((auth.jwt() ->> 'email') = '[e-mail do administrador]');
 ```
 
 ---
@@ -833,7 +887,7 @@ CREATE TABLE convites_ministeriais (
 
 ✅ **Apresentar o livro** — capa, descrição e link para compra (Hotmart)
 
-✅ **Receber mensagens de contato** — formulário da página /contato.html envia por e-mail
+✅ **Receber mensagens de contato**: o formulário da página /contato.html abre o aplicativo de e-mail do visitante com a mensagem pronta, e ela chega quando o visitante a envia
 
 ✅ **Ser encontrado no Google** — SEO implementado com Schema.org, sitemap e meta tags
 
@@ -845,9 +899,11 @@ CREATE TABLE convites_ministeriais (
 
 ✅ **Apresentar o Media Kit** — página completa em /media-kit.html
 
-✅ **Capturar solicitações de agenda** — formulário modal funciona e coleta todos os dados
+✅ **Receber convites de agenda pelo WhatsApp**: o formulário confere os campos e abre o WhatsApp com o convite completo, que chega quando o visitante envia a mensagem
 
 ### ⚠️ Quase pronto (requer apenas configuração, sem programar)
+
+> Enquanto o banco e o e-mail estiverem desligados, o convite de agenda só chega se o visitante enviar a mensagem no WhatsApp.
 
 ⚠️ **Salvar solicitações de agenda no banco de dados** — requer configuração do Supabase
 
@@ -901,20 +957,21 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 
 | Arquivo | Linhas | Função |
 |---|---|---|
-| `index.html` | ~600 | Página inicial completa |
-| `sobre.html` | ~180 | Página Sobre |
-| `contato.html` | ~340 | Formulário de contato |
+| `index.html` | ~790 | Página inicial completa |
+| `sobre.html` | ~170 | Página Sobre |
+| `contato.html` | ~270 | Formulário de contato |
 | `post.html` | ~545 | Visualizador de artigos |
-| `media-kit.html` | ~260 | Media Kit oficial |
-| `admin.html` | ~180 | Painel administrativo |
-| `style.css` | ~2.300 | Todos os estilos |
+| `media-kit.html` | ~380 | Media Kit oficial |
+| `admin.html` | ~200 | Painel administrativo |
+| `style.css` | ~2.700 | Todos os estilos |
 | `js/sanityClient.js` | 7 | Conexão com Sanity |
 | `js/config.js` | ~80 | Configurações do sistema |
-| `js/agenda.js` | ~160 | Lógica do formulário de agenda |
-| `js/admin.js` | ~190 | Lógica do painel admin |
+| `js/agenda.js` | ~235 | Lógica do formulário de agenda |
+| `js/admin.js` | ~320 | Lógica do painel admin |
+| `js/main.js` | ~80 | Menu, voltar ao topo, animações e imagens |
 | `sitemap.xml` | 32 | Mapa do site |
-| `robots.txt` | 7 | Instruções para Google |
-| `package.json` | 5 | Dependências Node.js |
+| `robots.txt` | 6 | Instruções para Google |
+| `package.json` | 24 | Dados do projeto e dependência do Sanity |
 
 ### Rotas encontradas
 
@@ -936,7 +993,7 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 - Galeria de fotos e vídeos
 - Seção do livro com link para compra (Hotmart)
 - Formulário de contato (via mailto)
-- Modal de solicitação de agenda com 12 campos
+- Modal de solicitação de agenda com 12 campos, conferência dos obrigatórios e envio do convite pelo WhatsApp
 - Rastreamento de origem (SITE OFICIAL)
 - Depoimentos reais de pastores
 - Seção "Por onde temos ministrado"
@@ -944,7 +1001,7 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 - Painel administrativo com login e tabela de solicitações
 - Atualização de status no painel (Novo → Realizado)
 - Campo de observações por solicitação
-- Estatísticas em tempo real no painel
+- Estatísticas no painel (total, confirmadas, realizadas e última recebida)
 - SEO completo: meta tags, Open Graph, Twitter Card, Schema.org Person + Book
 - Sitemap XML e robots.txt
 - Design responsivo: desktop, tablet, mobile
@@ -959,7 +1016,7 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 
 | Funcionalidade | O que falta |
 |---|---|
-| Sistema de agenda completo | Configurar credenciais do Supabase em `js/config.js` |
+| Registro dos convites no banco (hoje o convite só chega pelo WhatsApp) | Configurar credenciais do Supabase em `js/config.js` |
 | E-mail automático de notificação | Configurar credenciais do EmailJS em `js/config.js` |
 | Painel admin com dados reais | Depende do Supabase acima |
 | Google Analytics | Descomentar código e inserir Measurement ID |
@@ -984,4 +1041,5 @@ Com a estrutura atual, os seguintes recursos podem ser implementados:
 > **Documento gerado por:** Diego Batista (Desenvolvedor Responsável)
 > **Site:** [dieguin77.github.io/gladston-freire](https://dieguin77.github.io/gladston-freire)
 > **Data da auditoria:** Junho de 2026
-> **Versão:** 1.0
+> **Atualização:** Dezembro de 2026
+> **Versão:** 1.1

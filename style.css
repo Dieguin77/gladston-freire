@@ -1989,6 +1989,20 @@ img[loading="lazy"]:not([src=""]) {
     flex-wrap: wrap;
 }
 
+/* O .btn-outline é branco, feito para fundo escuro, e o modal é branco:
+   aqui o contorno e o texto usam o vinho do site. */
+.agenda-success .btn-outline {
+    border-color: #840404;
+    color: #840404;
+}
+
+.agenda-success .btn-outline:hover {
+    background: rgba(132, 4, 4, 0.08);
+    border-color: #5d0101;
+    color: #5d0101;
+    box-shadow: none;
+}
+
 /* ═══════════════════════════════════════════
    SEÇÃO AGENDA MINISTERIAL
    ═══════════════════════════════════════════ */
