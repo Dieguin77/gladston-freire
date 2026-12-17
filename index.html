@@ -419,8 +419,8 @@
             <div class="form-origin-badge">
                 <i class="fas fa-shield-alt"></i>
                 <div>
-                    <strong>Solicitação registrada automaticamente</strong>
-                    Origem: Site Oficial de Gladston Freire · Data e hora gravadas no envio
+                    <strong>O envio termina no WhatsApp</strong>
+                    Preencha, toque em enviar e confirme a mensagem na conversa que vai abrir.
                 </div>
             </div>
 
@@ -632,6 +632,9 @@
     <script type="module">
         import { client } from './js/sanityClient.js';
 
+        const escaparHtml = valor => String(valor ?? '').replace(/[&<>"']/g,
+            c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
         async function carregarPosts() {
             const query = `*[_type == "post"] | order(publishedAt desc) {
                 title,
@@ -658,11 +661,11 @@
 
                     const htmlDoPost = `
                         <div class="post-card">
-                            ${post.imageUrl ? `<img src="${post.imageUrl}" alt="${post.title}" loading="lazy">` : ''}
+                            ${post.imageUrl ? `<img src="${escaparHtml(post.imageUrl)}" alt="${escaparHtml(post.title)}" loading="lazy">` : ''}
                             <div class="post-card-content">
-                                <h3>${post.title}</h3>
+                                <h3>${escaparHtml(post.title)}</h3>
                                 <small>${dataFormatada}</small>
-                                <a href="post.html?slug=${post.slug}" class="btn">Ler Artigo</a>
+                                <a href="post.html?slug=${encodeURIComponent(post.slug)}" class="btn">Ler Artigo</a>
                             </div>
                         </div>
                     `;

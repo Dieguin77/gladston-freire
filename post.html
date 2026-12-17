@@ -468,7 +468,8 @@
         }
 
         async function carregarPostUnico(slugDoPost) {
-            const query = `*[_type == "post" && slug.current == "${slugDoPost}"][0]{
+            // O slug vem da URL: vai como parâmetro ($slug), nunca colado no texto da consulta.
+            const query = `*[_type == "post" && slug.current == $slug][0]{
                 title,
                 publishedAt,
                 "imageUrl": mainImage.asset->url,
@@ -476,7 +477,7 @@
             }`;
 
             try {
-                const post = await client.fetch(query);
+                const post = await client.fetch(query, { slug: slugDoPost });
 
                 if (post) {
                     // Atualiza o título da aba e breadcrumb
@@ -513,6 +514,9 @@
             }
         }
 
+        const escaparHtml = valor => String(valor ?? '').replace(/[&<>"']/g,
+            c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
         function renderizarTexto(blocos) {
             if (!blocos || !Array.isArray(blocos)) return '<p>Sem conteúdo.</p>';
 
@@ -521,7 +525,7 @@
 
                 const texto = bloco.children
                     ? bloco.children.map(child => {
-                        let t = child.text || '';
+                        let t = escaparHtml(child.text);
                         if (child.marks) {
                             if (child.marks.includes('strong')) t = `<strong>${t}</strong>`;
                             if (child.marks.includes('em')) t = `<em>${t}</em>`;
