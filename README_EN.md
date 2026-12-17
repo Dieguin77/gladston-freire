@@ -19,8 +19,8 @@
   </p>
 
   <p>
-    <a href="https://gladstonfreire.com.br">
-      <img src="https://img.shields.io/badge/🌐_Live_Site-gladstonfreire.com.br-gold?style=for-the-badge" alt="Live Site">
+    <a href="https://dieguin77.github.io/gladston-freire">
+      <img src="https://img.shields.io/badge/🌐_Live_Site-GitHub_Pages-gold?style=for-the-badge" alt="Live Site">
     </a>
     <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="v1.0.0">
     <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT">
@@ -40,7 +40,7 @@
 |:---:|:---:|
 | ![Desktop](docs/screenshots/desktop-home.png) | ![Mobile](docs/screenshots/mobile-home.png) |
 
-> **Live at:** [gladstonfreire.com.br](https://gladstonfreire.com.br)
+> **Live at:** [dieguin77.github.io/gladston-freire](https://dieguin77.github.io/gladston-freire)
 
 ---
 
@@ -147,7 +147,6 @@ This project centralizes his digital presence into a single authoritative point:
  ┣ 📄 style.css                   # Global stylesheet (2,600+ lines)
  ┣ 📄 sitemap.xml
  ┣ 📄 robots.txt
- ┣ 📄 CNAME                       # Custom domain — gladstonfreire.com.br
  ┣ 📄 .gitignore
  ┣ 📄 package.json
  ┣ 📄 LICENSE
@@ -192,11 +191,7 @@ Open `http://localhost:8080`
 
 ## Deploy
 
-Hosted via **GitHub Pages** with a custom domain configured in `CNAME`:
-
-```
-gladstonfreire.com.br
-```
+Hosted via **GitHub Pages** at `https://dieguin77.github.io/gladston-freire/`. When a custom domain is available, just add it under *Settings → Pages*.
 
 Every push to `main` reflects in production automatically.
 

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /js/
-
-Sitemap: https://gladstonfreire.com.br/sitemap.xml
+Sitemap: https://dieguin77.github.io/gladston-freire/sitemap.xml
