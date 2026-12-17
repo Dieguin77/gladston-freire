@@ -569,7 +569,6 @@ Cada artigo na lista exibe:
 | `https://dieguin77.github.io/gladston-freire/` | 1.0 | Semanal |
 | `https://dieguin77.github.io/gladston-freire/sobre.html` | 0.8 | Mensal |
 | `https://dieguin77.github.io/gladston-freire/contato.html` | 0.8 | Mensal |
-| `https://dieguin77.github.io/gladston-freire/post.html` | 0.6 | Semanal |
 
 > ⚠️ As páginas `media-kit.html` e `admin.html` ainda não foram adicionadas ao sitemap. Recomenda-se adicionar `media-kit.html` (não adicionar `admin.html` por ser restrita).
 
@@ -580,13 +579,12 @@ Cada artigo na lista exibe:
 ```
 User-agent: *
 Allow: /
-Disallow: /js/
 Sitemap: https://dieguin77.github.io/gladston-freire/sitemap.xml
 ```
 
-> O arquivo proíbe que robôs acessem a pasta `/js/` (onde ficam as configurações). A página `/admin.html` já contém `noindex, nofollow` no `<head>`.
+> O arquivo libera todo o site para os buscadores (a lista de artigos é montada por scripts, que o Google precisa ler). A página `/admin.html` já contém `noindex, nofollow` no `<head>`.
 >
-> ⚠️ **Atenção:** a lista de artigos da página inicial e a página de cada artigo são montadas por scripts dessa pasta (`js/sanityClient.js`). Como o Google respeita o `Disallow: /js/`, ele pode não conseguir montar os artigos. Se os artigos não aparecerem nas buscas, vale remover a linha `Disallow: /js/` do `robots.txt`.
+> Sem domínio próprio, o Google não lê este arquivo (ele só lê o `robots.txt` da raiz do endereço): envie o sitemap pelo Google Search Console.
 
 ### Como o SEO ajuda o site
 
